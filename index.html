@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOOR 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071D19;--card:#12382D;--em:#176B50;--g:#D6B66F;--t:#F2EBDD;--m:#A9BDB0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 Mukta,sans-serif;padding:16px 14px 100px}
+main{max-width:520px;margin:auto}h1,h2{font-family:Marcellus,serif;font-weight:400;line-height:1.25}
+.c{background:var(--card);border:1px solid #d6b66f44;border-radius:18px;padding:16px;margin:12px 0}
+.arch{border-radius:200px 200px 18px 18px;padding-top:56px;text-align:center}.ar{font:1.6rem/2 Amiri,serif;color:var(--g)}small,.m{color:var(--m)}
+input,button,select{font:inherit;border-radius:10px;padding:10px;border:1px solid var(--em);background:var(--bg);color:var(--t)}
+form input{width:100%;margin:5px 0}button{cursor:pointer}button:disabled{opacity:.4}.p{background:var(--g);color:var(--bg);border:0;font-weight:600;width:100%;margin-top:8px}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:8px 0;flex-wrap:wrap}
+.ada.on{background:#55B982;color:#000}.qada.on{background:#E6B85C;color:#000}.missed.on{background:#D76C6C;color:#000}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal button{padding:9px 0}
+.cal .A{background:#55B982;color:#000}.cal .Q{background:#E6B85C;color:#000}.cal .M{background:#D76C6C;color:#000}.cal .P{background:linear-gradient(135deg,var(--em) 50%,#555 50%)}
+.bar{height:8px;background:var(--g);border-radius:4px}
+nav{position:fixed;inset:auto 0 0;display:flex;overflow-x:auto;gap:4px;background:#0D2821;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;font-size:13px}nav .on{color:var(--g);background:var(--card)}
+#msg{position:fixed;top:10px;left:10px;right:10px;background:var(--g);color:#000;padding:10px;border-radius:10px;z-index:2}#msg:empty{display:none}
+@media print{nav,button{display:none}}
+</style></head><body><div id="msg" role="status"></div><main id="app">Loading…</main><nav id="nav" hidden></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const app=document.getElementById('app'),nav=document.getElementById('nav'),$=id=>document.getElementById(id);
+const say=t=>{$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',4500)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store=(k,v)=>{try{return v?localStorage.setItem(k,v):localStorage.getItem(k)}catch{return null}};
+const PR=['fajr','dhuhr','asr','maghrib','isha'],ST=['ada','qada','missed'],V=['Home','Tracker','Calendar','Friends','Ranks','Stats','Profile'];
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+const clamp=d=>d<'2027-01-01'?'2027-01-01':d>'2027-12-31'?'2027-12-31':d;
+let db,me,prof,recs={},view='Home',day=clamp(today()),month=+day.slice(5,7),signup=false;
+const ok=r=>{if(r.error){say(r.error.message);throw r.error}return r.data};
+
+function intro(){app.innerHTML=`<div class="c arch"><div style="font-size:3rem">🕌🌙</div><p class="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><h1>A New Year. A Better You.</h1><p>Every prayer matters. Every day is an opportunity to become better.</p><p class="ar" dir="rtl">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</p><small>“Indeed, prayer has been decreed upon the believers at fixed times.” (Quran 4:103)</small><button class="p" id="go">Start Your Journey</button></div>`;$('go').onclick=()=>{store('noorIntro','1');auth()}}
+
+function auth(){nav.hidden=true;const f=(n,p,x='')=>`<input name="${n}" placeholder="${p}" aria-label="${p}" required ${x}>`;
+app.innerHTML=`<div class="c arch"><h1>NOOR 2027</h1><p class="m">One Day. Five Prayers. A Lifetime of Faith.</p><form id="f">${f('username','Username (a-z, 0-9, _)','pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none"')}${f('password','Password (8+ characters)','type="password" minlength="8"')}${signup?f('display_name','Full name','maxlength="50"')+f('age','Age','type="number" min="5" max="120"')+f('school','School','maxlength="80"')+f('class','Class','maxlength="40"'):''}<button class="p">${signup?'Create account':'Log in'}</button></form><button id="sw">${signup?'I have an account':'New here? Create account'}</button></div>`;
+$('sw').onclick=()=>{signup=!signup;auth()};
+$('f').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button'),d=Object.fromEntries(new FormData(e.target));b.disabled=true;
+const {password,...meta}=d;meta.username=meta.username.toLowerCase();const email=meta.username+'@fazwafazuh.github.io';
+const r=signup?await db.auth.signUp({email,password,options:{data:meta}}):await db.auth.signInWithPassword({email,password});b.disabled=false;
+if(r.error)return say(/registered|Database error/.test(r.error.message)?'That username is taken.':/Invalid login/.test(r.error.message)?'Wrong username or password.':r.error.message);
+if(!r.data.session)return say('Turn OFF "Confirm email" in Supabase, then use a new username.');start(r.data.session)}}
+
+async function start(s){me=s.user.id;try{prof=ok(await db.from('noor_profiles').select().eq('id',me).single());recs={};ok(await db.from('noor_records').select()).forEach(r=>recs[r.prayer_date]=r)}catch{return auth()}
+nav.hidden=false;nav.innerHTML=V.map(v=>`<button data-v="${v}">${v}</button>`).join('');nav.onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;show()}};show()}
+
+function count(from='2027-01-01',to='2027-12-31'){const c={ada:0,qada:0,missed:0,days:0};Object.values(recs).forEach(r=>{if(r.prayer_date<from||r.prayer_date>to)return;let n=0;PR.forEach(p=>{if(r[p]){c[r[p]]++;n++}});if(n)c.days++});return c}
+const totals=c=>`<div class="row"><span>🟢 Ada ${c.ada}</span><span>🟡 Qada ${c.qada}</span><span>🔴 Missed ${c.missed}</span><span>📅 Days ${c.days}</span></div>`;
+function prayers(){const r=recs[day]||{},lock=day>today();return `<div class="c"><input type="date" id="d" min="2027-01-01" max="2027-12-31" value="${day}">${lock?'<p>Recording opens on this date.</p>':''}${PR.map(p=>`<div class="row"><b>${p[0].toUpperCase()+p.slice(1)}</b><span>${ST.map(s=>`<button class="${s} ${r[p]==s?'on':''}" data-p="${p}" data-s="${s}" aria-pressed="${r[p]==s}" ${lock?'disabled':''}>${s}</button>`).join(' ')}</span></div>`).join('')}<small>Tap a selected status again to clear it.</small></div>`}
+function wire(){$('d').onchange=e=>{if(e.target.value){day=clamp(e.target.value);show()}};app.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const {p,s}=b.dataset,date=day,val=recs[date]?.[p]==s?null:s;b.disabled=true;
+const {error}=await db.from('noor_records').upsert({user_id:me,prayer_date:date,[p]:val},{onConflict:'user_id,prayer_date'});
+if(error)say('Not saved: '+error.message);else{recs[date]={...recs[date],prayer_date:date,[p]:val};say('Saved')}show()})}
+
+const views={
+Home(){const n=today()<'2027-01-01'?0:Math.round((new Date(clamp(today()))-new Date('2027-01-01'))/864e5)+1;day=clamp(today());
+app.innerHTML=`<h1>Assalamu Alaikum, ${esc(prof.display_name)}</h1><p class="m">${new Date().toLocaleDateString('en-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'})}</p><div class="c"><b>${n?'Day '+n+' of 365':'Your journey starts January 1, 2027'}</b><div class="bar" style="width:${n/3.65}%"></div>${totals(count())}</div>${prayers()}`;wire()},
+Tracker(){app.innerHTML='<h2>Prayer Tracker</h2>'+prayers();wire()},
+Calendar(){const mm=String(month).padStart(2,'0'),last=new Date(2027,month,0).getDate(),first=new Date(2027,month-1,1).getDay();let h='<i></i>'.repeat(first);
+for(let i=1;i<=last;i++){const d=`2027-${mm}-${String(i).padStart(2,'0')}`,v=PR.map(p=>recs[d]?.[p]).filter(Boolean);const k=!v.length?'':v.includes('missed')?'M':v.includes('qada')?'Q':v.length==5?'A':'P';h+=`<button class="${k}" data-d="${d}" style="${d==today()?'border:2px solid var(--g)':''}">${i}</button>`}
+app.innerHTML=`<div class="row"><button id="a" ${month==1?'disabled':''}>‹ Prev</button><h2>${new Date(2027,month-1).toLocaleString('en',{month:'long'})}</h2><button id="b" ${month==12?'disabled':''}>Next ›</button></div><div class="cal">${[...'SMTWTFS'].map(x=>`<small>${x}</small>`).join('')}${h}</div><div class="c">${totals(count(`2027-${mm}-01`,`2027-${mm}-${last}`))}<small>Green: all five Ada · Yellow: has Qada · Red: has Missed · Split: partial</small></div>`;
+$('a').onclick=()=>{month--;show()};$('b').onclick=()=>{month++;show()};app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{day=x.dataset.d;view='Tracker';show()})},
+async Friends(){const f=ok(await db.from('noor_friendships').select('*,r:noor_profiles!noor_friendships_requester_fkey(username),a:noor_profiles!noor_friendships_addressee_fkey(username)'));if(view!='Friends')return;
+app.innerHTML=`<h2>Friends</h2><form id="s"><input name="u" placeholder="Friend's exact username" required autocapitalize="none"><button class="p">Send request</button></form>${f.map((x,i)=>{const mine=x.requester==me,inc=!mine&&x.status=='pending';return `<div class="c row"><span>@${esc((mine?x.a:x.r).username)} <small>${x.status=='accepted'?'friend':inc?'wants to be friends':'request sent'}</small></span><span>${inc?`<button data-y="${i}">Accept</button> `:''}<button data-x="${i}">${x.status=='accepted'?'Remove':inc?'Reject':'Cancel'}</button></span></div>`}).join('')||'<p class="m">No friends yet. Add one by username.</p>'}`;
+$('s').onsubmit=async e=>{e.preventDefault();const u=e.target.u.value.trim().toLowerCase(),p=(await db.from('noor_profiles').select('id').eq('username',u).maybeSingle()).data;if(!p)return say('No such user.');const {error}=await db.from('noor_friendships').insert({addressee:p.id});say(error?'Cannot send: already connected, or that is you.':'Request sent');show()};
+const q=(t,x)=>t.eq('requester',x.requester).eq('addressee',x.addressee);
+app.querySelectorAll('[data-y],[data-x]').forEach(b=>b.onclick=async()=>{const t=db.from('noor_friendships');ok(await(b.dataset.y?q(t.update({status:'accepted'}),f[b.dataset.y]):q(t.delete(),f[b.dataset.x])));show()})},
+async Ranks(){const m=clamp(today()).slice(0,7),end=new Date(Date.UTC(2027,+m.slice(5),0)).toISOString().slice(0,10);
+const [a,b]=await Promise.all([db.rpc('noor_leaderboard',{d1:m+'-01',d2:end}),db.rpc('noor_leaderboard',{d1:'2027-01-01',d2:'2027-12-31'})]);if(view!='Ranks')return;
+const list=(t,r)=>`<div class="c"><h2>${t}</h2>${ok(r).map((x,i)=>`<div class="row"><span>${i+1}. ${esc(x.display_name)} <small>@${esc(x.username)}</small></span><b>${x.ada}</b></div>`).join('')}</div>`;
+app.innerHTML='<p>Worship is not a competition. Let us encourage one another towards consistency.</p>'+list('This month',a)+list('2027',b)+'<small>Friends appear only if they turn on sharing in Profile.</small>'},
+Stats(){const t=today(),elapsed=t<'2027-01-01'?0:Math.round((new Date(clamp(t))-new Date('2027-01-01'))/864e5)+1,c=count(),w=new Date(new Date(t)-6*864e5).toISOString().slice(0,10);
+app.innerHTML=`<h2>Your 2027 report</h2><div class="c"><b>Year</b>${totals(c)}<small>Unrecorded so far: ${Math.max(0,elapsed*5-c.ada-c.qada-c.missed)}</small></div><div class="c"><b>Last 7 days</b>${totals(count(w,t))}</div><div class="c"><b>Ada by month</b>${[...Array(12)].map((_,i)=>{const mm=String(i+1).padStart(2,'0'),x=count(`2027-${mm}-01`,`2027-${mm}-31`),max=new Date(2027,i+1,0).getDate()*5;return `<div>${new Date(2027,i).toLocaleString('en',{month:'short'})}: ${x.ada} <small>(Qada ${x.qada}, Missed ${x.missed})</small><div class="bar" style="width:${x.ada/max*100}%"></div></div>`}).join('')}</div><button class="p" onclick="print()">Print / Save as PDF</button>`},
+Profile(){app.innerHTML=`<h2>@${esc(prof.username)}</h2><p class="m">Joined ${new Date(prof.created_at).toLocaleDateString('en-IN')}</p><div class="c"><form id="e"><input name="n" value="${esc(prof.display_name)}" maxlength="50" required aria-label="Full name"><label><input type="checkbox" name="s" style="width:auto" ${prof.show_stats?'checked':''}> Share my Ada totals with friends</label><button class="p">Save</button></form></div><div class="c"><form id="pw"><input name="p" type="password" minlength="8" placeholder="New password" required><button class="p">Change password</button></form></div><button id="out">Log out</button>`;
+$('e').onsubmit=async e=>{e.preventDefault();const u={display_name:e.target.n.value.trim(),show_stats:e.target.s.checked};ok(await db.from('noor_profiles').update(u).eq('id',me));Object.assign(prof,u);say('Saved')};
+$('pw').onsubmit=async e=>{e.preventDefault();ok(await db.auth.updateUser({password:e.target.p.value}));e.target.reset();say('Password changed')};
+$('out').onclick=async()=>{await db.auth.signOut();recs={};view='Home';auth()}}
+};
+function show(){[...nav.children].forEach(b=>b.classList.toggle('on',b.dataset.v==view));views[view]()}
+(async()=>{if(!window.supabase)return app.textContent='No internet connection. Reload the page.';
+db=supabase.createClient('https://zksixmpnppntpxfjiedm.supabase.co','sb_publishable_AwUlw4H0wEfeFxp-WB3YTg_cweqZZUg');
+const {data}=await db.auth.getSession();data.session?start(data.session):store('noorIntro')?auth():intro()})();
+</script></body></html>
