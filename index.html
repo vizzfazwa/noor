@@ -1,41 +1,35 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOOR 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Archivo+Black&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#071D19;--card:#12382D;--em:#176B50;--g:#D6B66F;--t:#F2EBDD;--m:#A9BDB0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 Mukta,sans-serif;padding:16px 14px 100px}
-main{max-width:520px;margin:auto}h1,h2{font-family:Marcellus,serif;font-weight:400;line-height:1.25}
-.c{background:var(--card);border:1px solid #d6b66f44;border-radius:18px;padding:16px;margin:12px 0}
-.arch{border-radius:200px 200px 18px 18px;padding-top:56px;text-align:center}.ar{font:1.6rem/2 Amiri,serif;color:var(--g)}small,.m{color:var(--m)}
-input,button,select{font:inherit;border-radius:10px;padding:10px;border:1px solid var(--em);background:var(--bg);color:var(--t)}
-form input{width:100%;margin:5px 0}button{cursor:pointer}button:disabled{opacity:.4}.p{background:var(--g);color:var(--bg);border:0;font-weight:600;width:100%;margin-top:8px}
-.row{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:8px 0;flex-wrap:wrap}
-.ada.on{background:#55B982;color:#000}.qada.on{background:#E6B85C;color:#000}.missed.on{background:#D76C6C;color:#000}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal button{padding:9px 0}
-.cal .A{background:#55B982;color:#000}.cal .Q{background:#E6B85C;color:#000}.cal .M{background:#D76C6C;color:#000}.cal .P{background:linear-gradient(135deg,var(--em) 50%,#555 50%)}
-.bar{height:8px;background:var(--g);border-radius:4px}
-nav{position:fixed;inset:auto 0 0;display:flex;overflow-x:auto;gap:4px;background:#0D2821;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;border:0;background:none;font-size:13px}nav .on{color:var(--g);background:var(--card)}
-#msg{position:fixed;top:10px;left:10px;right:10px;background:var(--g);color:#000;padding:10px;border-radius:10px;z-index:2}#msg:empty{display:none}
-@media print{nav,button{display:none}}
-body{padding-top:68px;padding-bottom:30px;background:radial-gradient(90% 50% at 80% 0,#145B43,transparent),#061A16;background-attachment:fixed}
-h1{font-size:clamp(1.6rem,6vw,2.3rem)}h2{font-size:1.35rem}
-.c{background:linear-gradient(145deg,#ffffff17,#ffffff05);border-color:#d6b66f33;box-shadow:inset 0 1px #ffffff2e,0 14px 34px #0006}
-.cal,.paper{background:#f4f0e6;color:#1c2b24;border-radius:14px;padding:12px}.cal small,.paper small{color:#5b6b62}.cal button{background:#fff;color:#1c2b24}
-button{transition:transform .2s,box-shadow .2s,background .25s}button:active{transform:scale(.94);box-shadow:0 0 18px #d6b66f99}
-nav[hidden],nav[hidden]~#burger{display:none}
-nav{inset:0 auto 0 0;width:min(78vw,290px);flex-direction:column;justify-content:flex-start;padding:76px 14px;gap:6px;background:#0b2820e6;backdrop-filter:blur(16px);transform:translateX(-105%);visibility:hidden;transition:.35s cubic-bezier(.2,.8,.2,1);z-index:3}
-nav button{flex:none;text-align:left;font-size:16px;padding:11px 14px;border-left:3px solid transparent}nav .on{border-left-color:var(--g)}
-.open nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0009}
-#burger{position:fixed;top:12px;left:12px;z-index:4;font-size:20px;width:46px;background:#145B43cc}
-.bar{transform-origin:left;animation:grow .7s ease}@keyframes grow{from{transform:scaleX(0)}}@keyframes up{from{opacity:0;transform:translateY(18px)}}
-.enter #app>*{animation:up .45s both}.enter #app>*:nth-child(2){animation-delay:.07s}.enter #app>*:nth-child(3){animation-delay:.14s}.enter #app>*:nth-child(4){animation-delay:.21s}.enter #app>*:nth-child(n+5){animation-delay:.28s}
-#msg:not(:empty),dialog[open]{animation:up .3s}
-#hero{height:250px;border-radius:22px;overflow:hidden;border:1px solid #d6b66f55;background:linear-gradient(#0d3b2e,#d6b66f66 75%,#061A16);margin:12px 0}
-.av{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--g);background:#145B43;display:block;margin:auto}
-textarea{width:100%;font:inherit;background:var(--bg);color:var(--t);border:1px solid var(--em);border-radius:10px;padding:10px}
-dialog{background:#0b2820;color:var(--t);border:1px solid var(--g);border-radius:20px;width:min(90vw,360px);text-align:center}dialog::backdrop{background:#000a}
-@media(min-width:800px){main{max-width:860px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:12px;align-content:start}main>*{grid-column:span 12}main>.c~.c{grid-column:span 6}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--g:#000;accent-color:#000}*{box-sizing:border-box}
+body{margin:0;padding:72px 14px 40px;color:#000;font:16px/1.5 'Space Grotesk',sans-serif;background:#F5F5F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E")}
+main{max-width:560px;margin:auto}h1,h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;line-height:1.08;overflow-wrap:anywhere}h1{font-size:clamp(1.9rem,9vw,3rem)}h2{font-size:1.3rem}
+.c,.paper,.cal,dialog{background:#fff;color:#000;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:14px;margin:18px 0}
+.arch{text-align:center;padding-top:28px}.ar{font:1.65rem/2 Amiri,serif}small,.m{color:#333}.big{font:3.2rem/1 'Archivo Black',sans-serif}
+input,textarea,select,button{font:inherit;color:#000;background:#fff;border:2px solid #000;border-radius:0;padding:10px}
+form input,textarea{width:100%;margin:6px 0}
+button{font-weight:700;cursor:pointer;box-shadow:4px 4px 0 #000;transition:transform .15s,box-shadow .15s}
+button:hover:enabled{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
+button:active:enabled{transform:translate(3px,4px);box-shadow:1px 0 0 #000}
+button:disabled{border-style:dashed;box-shadow:none;color:#999;cursor:not-allowed}:focus-visible{outline:3px dashed #000;outline-offset:3px}
+.p{width:100%;background:#000;color:#fff;margin-top:10px;box-shadow:4px 4px 0 #999}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:12px 0;flex-wrap:wrap}
+.ada.on,.qada.on,.missed.on{background:#000;color:#fff;transform:translate(3px,3px);box-shadow:1px 1px 0 #999}.on.ada::before{content:'✓ '}.on.qada::before{content:'↻ '}.on.missed::before{content:'✕ '}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:8px;text-align:center}.cal button{padding:6px 0;line-height:1.2;box-shadow:2px 2px 0 #000}
+.cal button::after{content:'·';display:block;font-size:11px}
+.cal .A{background:#000;color:#fff}.cal .A::after{content:'✓'}.cal .Q{background:repeating-linear-gradient(45deg,#fff 0 5px,#E5E5E5 5px 8px)}.cal .Q::after{content:'↻'}
+.cal .M{border:4px double #000}.cal .M::after{content:'✕'}.cal .P::after{content:'◐'}.cal .F{border-style:dashed;color:#999;box-shadow:none}.cal .S{transform:translate(2px,2px);box-shadow:0 0 0 3px #999}
+.bar{height:12px;background:repeating-linear-gradient(45deg,#000 0 5px,#333 5px 8px);transform-origin:left;animation:grow .4s ease}
+nav{position:fixed;inset:0 auto 0 0;width:min(80vw,290px);display:flex;flex-direction:column;gap:10px;overflow-y:auto;background:#fff;border-right:4px solid #000;padding:76px 16px 16px;z-index:3;transform:translateX(-105%);visibility:hidden;transition:.32s ease}
+nav button{flex:none;text-align:left}nav .on{background:#000;color:#fff;box-shadow:4px 4px 0 #999}.open nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0008}
+.open nav button{animation:up .3s both}.open nav button:nth-child(even){animation-delay:.07s}
+nav [data-v=Home]::before{content:'⌂  '}nav [data-v=Tracker]::before{content:'✓  '}nav [data-v=Calendar]::before{content:'▦  '}nav [data-v=Friends]::before{content:'⚭  '}nav [data-v=Ranks]::before{content:'≡  '}nav [data-v=Stats]::before{content:'▮  '}nav [data-v=Report]::before{content:'¶  '}nav [data-v=Profile]::before{content:'◉  '}nav [data-v=Settings]::before{content:'⚙\FE0E  '}
+nav[hidden],nav[hidden]~#burger{display:none}#burger{position:fixed;top:14px;left:14px;z-index:4;width:48px;padding:8px}
+#msg{position:fixed;top:12px;left:74px;right:12px;background:#000;color:#fff;border:2px solid #fff;outline:2px solid #000;padding:10px;z-index:5}#msg:empty{display:none}
+.av{width:96px;height:96px;object-fit:cover;border:3px solid #000;filter:grayscale(1);display:block;margin:auto}dialog{width:min(90vw,360px);text-align:center}dialog::backdrop{background:#000a}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleX(0)}}
+.enter #app>*{animation:up .3s both}.enter #app>:nth-child(2){animation-delay:.06s}.enter #app>:nth-child(3){animation-delay:.12s}.enter #app>:nth-child(n+4){animation-delay:.18s}#msg:not(:empty),dialog[open]{animation:up .25s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{nav,button{display:none!important}}
 </style></head><body><div id="msg" role="status"></div><main id="app">Loading…</main><nav id="nav" hidden></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -49,7 +43,7 @@ const clamp=d=>d<'2027-01-01'?'2027-01-01':d>'2027-12-31'?'2027-12-31':d;
 let db,me,prof,recs={},view='Home',day=clamp(today()),month=+day.slice(5,7),signup=false;
 const ok=r=>{if(r.error){say(r.error.message);throw r.error}return r.data};
 
-function intro(){app.innerHTML=`<div class="c arch"><div style="font-size:3rem">🕌🌙</div><p class="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><h1>A New Year. A Better You.</h1><p>Every prayer matters. Every day is an opportunity to become better.</p><p class="ar" dir="rtl">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</p><small>“Indeed, prayer has been decreed upon the believers at fixed times.” (Quran 4:103)</small><button class="p" id="go">Start Your Journey</button></div>`;$('go').onclick=()=>{store('noorIntro','1');auth()}}
+function intro(){app.innerHTML=`<div class="c arch"><div style="font-size:3rem">☾︎</div><p class="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><h1>A New Year. A Better You.</h1><p>Every prayer matters. Every day is an opportunity to become better.</p><p class="ar" dir="rtl">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</p><small>“Indeed, prayer has been decreed upon the believers at fixed times.” (Quran 4:103)</small><button class="p" id="go">Start Your Journey</button></div>`;$('go').onclick=()=>{store('noorIntro','1');auth()}}
 
 function auth(){nav.hidden=true;const f=(n,p,x='')=>`<input name="${n}" placeholder="${p}" aria-label="${p}" required ${x}>`;
 app.innerHTML=`<div class="c arch"><h1>NOOR 2027</h1><p class="m">One Day. Five Prayers. A Lifetime of Faith.</p><form id="f">${f('username','Username (a-z, 0-9, _)','pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none"')}${f('password','Password (8+ characters)','type="password" minlength="8"')}${signup?f('display_name','Full name','maxlength="50"')+f('age','Age','type="number" min="5" max="120"')+f('school','School','maxlength="80"')+f('class','Class','maxlength="40"'):''}<button class="p">${signup?'Create account':'Log in'}</button></form><button id="sw">${signup?'I have an account':'New here? Create account'}</button></div>`;
@@ -64,19 +58,22 @@ async function start(s){me=s.user.id;try{prof=ok(await db.from('noor_profiles').
 nav.hidden=false;nav.innerHTML=V.map(v=>`<button data-v="${v}">${v}</button>`).join('');nav.onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;show()}};show()}
 
 function count(from='2027-01-01',to='2027-12-31'){const c={ada:0,qada:0,missed:0,days:0};Object.values(recs).forEach(r=>{if(r.prayer_date<from||r.prayer_date>to)return;let n=0;PR.forEach(p=>{if(r[p]){c[r[p]]++;n++}});if(n)c.days++});return c}
-const totals=c=>`<div class="row"><span>🟢 Ada ${c.ada}</span><span>🟡 Qada ${c.qada}</span><span>🔴 Missed ${c.missed}</span><span>📅 Days ${c.days}</span></div>`;
-function prayers(){const r=recs[day]||{},lock=day>today();return `<div class="c"><input type="date" id="d" min="2027-01-01" max="2027-12-31" value="${day}">${lock?'<p>Recording opens on this date.</p>':''}${PR.map(p=>`<div class="row"><b>${p[0].toUpperCase()+p.slice(1)}</b><span>${ST.map(s=>`<button class="${s} ${r[p]==s?'on':''}" data-p="${p}" data-s="${s}" aria-pressed="${r[p]==s}" ${lock?'disabled':''}>${s}</button>`).join(' ')}</span></div>`).join('')}<small>Tap a selected status again to clear it.</small></div>`}
-function wire(){$('d').onchange=e=>{if(e.target.value){day=clamp(e.target.value);show()}};app.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const {p,s}=b.dataset,date=day,val=recs[date]?.[p]==s?null:s;b.disabled=true;
+const points=c=>c.ada*5+c.qada*3-c.missed*3;
+const totals=c=>`<div><span class="big">${points(c)}</span> points</div><div class="row"><span>✓ Ada ${c.ada} (+${c.ada*5})</span><span>↻ Qada ${c.qada} (+${c.qada*3})</span><span>✕ Missed ${c.missed} (−${c.missed*3})</span><span>Days ${c.days}</span></div>`;
+const nice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function prayers(){const r=recs[day]||{},lock=day>today(),c=count(day,day),n=c.ada+c.qada+c.missed;return `<div class="c"><small>You are editing</small><h2>${nice(day)}</h2><input type="date" id="d" aria-label="Choose date" min="2027-01-01" max="2027-12-31" value="${day}">${lock?'<p><b>Future date: recording is locked.</b></p>':''}<div><span class="big">${points(c)}</span> points this day</div><div class="bar" style="width:${n*20}%"></div></div>${PR.map(p=>`<div class="c"><div class="row"><h2>${p}</h2><small>${r[p]||'unrecorded'}</small></div><div class="row">${ST.map(s=>`<button class="${s} ${r[p]==s?'on':''}" data-p="${p}" data-s="${s}" aria-pressed="${r[p]==s}" ${lock?'disabled':''}>${s}</button>`).join('')}</div></div>`).join('')}<small>Tap the selected status again to clear it.</small>`}
+function wire(){$('d').onchange=e=>{if(e.target.value){day=clamp(e.target.value);month=+day.slice(5,7);show()}};app.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const {p,s}=b.dataset,date=day;if(date>today())return;const val=recs[date]?.[p]==s?null:s;b.disabled=true;
 const {error}=await db.from('noor_records').upsert({user_id:me,prayer_date:date,[p]:val},{onConflict:'user_id,prayer_date'});
 if(error)say('Not saved: '+error.message);else{recs[date]={...recs[date],prayer_date:date,[p]:val};say('Saved')}show()})}
 
 const views={
-Home(){const n=today()<'2027-01-01'?0:Math.round((new Date(clamp(today()))-new Date('2027-01-01'))/864e5)+1;day=clamp(today());
-app.innerHTML=`<h1>Assalamu Alaikum, ${esc(prof.display_name)}</h1><p class="m">${new Date().toLocaleDateString('en-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'})}</p><div class="c"><b>${n?'Day '+n+' of 365':'Your journey starts January 1, 2027'}</b><div class="bar" style="width:${n/3.65}%"></div>${totals(count())}</div>${prayers()}`;wire()},
-Tracker(){app.innerHTML='<h2>Prayer Tracker</h2>'+prayers();wire()},
+Home(){const t=today(),d=clamp(t),r=recs[d]||{},n=t<'2027-01-01'?0:Math.round((Date.parse(d)-Date.parse('2027-01-01'))/864e5)+1;
+app.innerHTML=`<div><small>NOOR 2027 · Five daily prayers</small><h1>Salam, ${esc(prof.display_name)}</h1><p>${nice(t)} · Day ${n} of 365</p></div><div class="c"><h2>Today</h2>${PR.map(p=>`<div class="row"><b>${p.toUpperCase()}</b><span>${r[p]||'unrecorded'}</span></div>`).join('')}<div class="bar" style="width:${PR.filter(p=>r[p]).length*20}%"></div><button class="p" data-go="Tracker">Mark today’s prayers</button></div><div class="c"><h2>Total</h2>${totals(count())}</div><div class="row">${['Calendar','Stats','Friends'].map(v=>`<button data-go="${v}">${v} →</button>`).join('')}</div>`;
+app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{day=d;month=+d.slice(5,7);view=b.dataset.go;show()})},
+Tracker(){app.innerHTML=prayers();wire()},
 Calendar(){const mm=String(month).padStart(2,'0'),last=new Date(2027,month,0).getDate(),first=new Date(2027,month-1,1).getDay();let h='<i></i>'.repeat(first);
-for(let i=1;i<=last;i++){const d=`2027-${mm}-${String(i).padStart(2,'0')}`,v=PR.map(p=>recs[d]?.[p]).filter(Boolean);const k=!v.length?'':v.includes('missed')?'M':v.includes('qada')?'Q':v.length==5?'A':'P';h+=`<button class="${k}" data-d="${d}" style="${d==today()?'border:2px solid var(--g)':''}">${i}</button>`}
-app.innerHTML=`<div class="row"><button id="a" ${month==1?'disabled':''}>‹ Prev</button><h2>${new Date(2027,month-1).toLocaleString('en',{month:'long'})}</h2><button id="b" ${month==12?'disabled':''}>Next ›</button></div><div class="cal">${[...'SMTWTFS'].map(x=>`<small>${x}</small>`).join('')}${h}</div><div class="c">${totals(count(`2027-${mm}-01`,`2027-${mm}-${last}`))}<small>Green: all five Ada · Yellow: has Qada · Red: has Missed · Split: partial</small></div>`;
+for(let i=1;i<=last;i++){const d=`2027-${mm}-${String(i).padStart(2,'0')}`,v=PR.map(p=>recs[d]?.[p]).filter(Boolean);const k=!v.length?'':v.includes('missed')?'M':v.includes('qada')?'Q':v.length==5?'A':'P';h+=`<button class="${k} ${d>today()?'F':''} ${d==day?'S':''}" data-d="${d}" style="${d==today()?'outline:3px solid #000;outline-offset:2px':''}">${i}</button>`}
+app.innerHTML=`<div class="row"><button id="a" ${month==1?'disabled':''}>‹ Prev</button><h2>${new Date(2027,month-1).toLocaleString('en',{month:'long'})}</h2><button id="b" ${month==12?'disabled':''}>Next ›</button></div><div class="cal">${[...'SMTWTFS'].map(x=>`<small>${x}</small>`).join('')}${h}</div><div class="c">${totals(count(`2027-${mm}-01`,`2027-${mm}-${last}`))}<small>✓ all Ada · ↻ has Qada · ✕ has Missed · ◐ partial · dashed = future</small></div>`;
 $('a').onclick=()=>{month--;show()};$('b').onclick=()=>{month++;show()};app.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{day=x.dataset.d;view='Tracker';show()})},
 async Friends(){const f=ok(await db.from('noor_friendships').select('*,r:noor_profiles!noor_friendships_requester_fkey(username),a:noor_profiles!noor_friendships_addressee_fkey(username)'));if(view!='Friends')return;
 app.innerHTML=`<h2>Friends</h2><form id="s"><input name="u" placeholder="Friend's exact username" required autocapitalize="none"><button class="p">Send request</button></form>${f.map((x,i)=>{const mine=x.requester==me,inc=!mine&&x.status=='pending';return `<div class="c row"><span>@${esc((mine?x.a:x.r).username)} <small>${x.status=='accepted'?'friend':inc?'wants to be friends':'request sent'}</small></span><span>${inc?`<button data-y="${i}">Accept</button> `:''}<button data-x="${i}">${x.status=='accepted'?'Remove':inc?'Reject':'Cancel'}</button></span></div>`}).join('')||'<p class="m">No friends yet. Add one by username.</p>'}`;
@@ -88,7 +85,7 @@ const [a,b]=await Promise.all([db.rpc('noor_leaderboard',{d1:m+'-01',d2:end}),db
 const list=(t,r)=>`<div class="c"><h2>${t}</h2>${ok(r).map((x,i)=>`<div class="row"><span>${i+1}. ${esc(x.display_name)} <small>@${esc(x.username)}</small></span><b>${x.ada}</b></div>`).join('')}</div>`;
 app.innerHTML='<p>Worship is not a competition. Let us encourage one another towards consistency.</p>'+list('This month',a)+list('2027',b)+'<small>Friends appear only if they turn on sharing in Profile.</small>'},
 Stats(){const t=today(),elapsed=t<'2027-01-01'?0:Math.round((new Date(clamp(t))-new Date('2027-01-01'))/864e5)+1,c=count(),w=new Date(new Date(t)-6*864e5).toISOString().slice(0,10);
-app.innerHTML=`<h2>Your 2027 report</h2><div class="c"><b>Year</b>${totals(c)}<small>Unrecorded so far: ${Math.max(0,elapsed*5-c.ada-c.qada-c.missed)}</small></div><div class="c"><b>Last 7 days</b>${totals(count(w,t))}</div><div class="c"><b>Ada by month</b>${[...Array(12)].map((_,i)=>{const mm=String(i+1).padStart(2,'0'),x=count(`2027-${mm}-01`,`2027-${mm}-31`),max=new Date(2027,i+1,0).getDate()*5;return `<div>${new Date(2027,i).toLocaleString('en',{month:'short'})}: ${x.ada} <small>(Qada ${x.qada}, Missed ${x.missed})</small><div class="bar" style="width:${x.ada/max*100}%"></div></div>`}).join('')}</div>`},
+app.innerHTML=`<h2>Your 2027 report</h2><div class="c"><b>Year</b>${totals(c)}<small>Unrecorded so far: ${Math.max(0,elapsed*5-c.ada-c.qada-c.missed)}</small></div><div class="c"><b>This month</b>${totals(count(clamp(t).slice(0,7)+'-01',clamp(t).slice(0,7)+'-31'))}</div><div class="c"><b>Last 7 days</b>${totals(count(w,t))}</div><div class="c"><b>Ada by month</b>${[...Array(12)].map((_,i)=>{const mm=String(i+1).padStart(2,'0'),x=count(`2027-${mm}-01`,`2027-${mm}-31`),max=new Date(2027,i+1,0).getDate()*5;return `<div>${new Date(2027,i).toLocaleString('en',{month:'short'})}: ${x.ada} <small>(Qada ${x.qada}, Missed ${x.missed}) · ${points(x)} pts</small><div class="bar" style="width:${x.ada/max*100}%"></div></div>`}).join('')}</div>`},
 Profile(){app.innerHTML=`<h2>@${esc(prof.username)}</h2><p class="m">Joined ${new Date(prof.created_at).toLocaleDateString('en-IN')}</p><div class="c"><form id="e"><input name="n" value="${esc(prof.display_name)}" maxlength="50" required aria-label="Full name"><label><input type="checkbox" name="s" style="width:auto" ${prof.show_stats?'checked':''}> Share my Ada totals with friends</label><button class="p">Save</button></form></div><div class="c"><form id="pw"><input name="p" type="password" minlength="8" placeholder="New password" required><button class="p">Change password</button></form></div><button id="out">Log out</button>`;
 $('e').onsubmit=async e=>{e.preventDefault();const u={display_name:e.target.n.value.trim(),show_stats:e.target.s.checked};ok(await db.from('noor_profiles').update(u).eq('id',me));Object.assign(prof,u);say('Saved')};
 $('pw').onsubmit=async e=>{e.preventDefault();ok(await db.auth.updateUser({password:e.target.p.value}));e.target.reset();say('Password changed')};
@@ -101,29 +98,6 @@ const menu=o=>{document.body.classList.toggle('open',o);burger.setAttribute('ari
 burger.onclick=e=>{e.stopPropagation();menu(!document.body.classList.contains('open'))};
 document.addEventListener('click',e=>{if(!nav.contains(e.target)||e.target.dataset.v)menu(false)});addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
 let last,timer;const baseShow=show;show=()=>{if(view!=last){last=view;clearTimeout(timer);document.body.classList.remove('enter');void app.offsetWidth;document.body.classList.add('enter');timer=setTimeout(()=>document.body.classList.remove('enter'),900);scrollTo(0,0)}baseShow()};
-
-const hero=document.createElement('div');hero.id='hero';let built;
-function scene(){const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;R.outputEncoding=T.sRGBEncoding;
-const S=new T.Scene(),C=new T.PerspectiveCamera(45,2,.1,60),W=new T.Group();S.fog=new T.FogExp2(0x1d4a39,.055);S.add(W,new T.HemisphereLight(0xffe2a8,0x0d3b2e,.8));
-const sun=new T.DirectionalLight(0xffc56b,1.5);sun.position.set(4,5,3);S.add(sun);
-const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');for(let i=0;i<4096;i++){const v=150+Math.random()*105|0;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(i%64,i/64|0,1,1)}const rough=new T.CanvasTexture(cv);
-const M=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness,roughnessMap:rough});
-const gold=M(0xd6b66f,.85,.4),stone=M(0x1c6a50,.1,.85),glass=new T.MeshPhysicalMaterial({color:0x2b8a67,metalness:.2,roughness:.12,clearcoat:1,transparent:true,opacity:.92});
-const add=(g,m,px,py,pz=0)=>{const o=new T.Mesh(g,m);o.position.set(px,py,pz);W.add(o);return o};
-add(new T.BoxGeometry(3,1.1,1.4),stone,0,-.75);add(new T.SphereGeometry(1,40,24,0,6.29,0,1.57),glass,0,-.2);add(new T.ConeGeometry(.07,.5,12),gold,0,1);
-[-2.2,2.2].forEach(p=>{add(new T.CylinderGeometry(.17,.22,2.6,16),stone,p,0);add(new T.TorusGeometry(.26,.05,8,24),gold,p,.85).rotation.x=1.57;add(new T.ConeGeometry(.24,.6,16),gold,p,1.6)});
-[-.9,0,.9].forEach(p=>{add(new T.TorusGeometry(.28,.035,8,24,3.14),gold,p,-.75,.72)});
-add(new T.CircleGeometry(3.4,48),M(0x0d3b2e,.4,.5),0,-1.31).rotation.x=-1.57;add(new T.CircleGeometry(1.9,32),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.35}),0,-1.3).rotation.x=-1.57;
-const glow=(o,w,h,px,py,pz)=>add(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:0xffcf7a,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false}),px,py,pz);
-[-1.4,.2,1.6].forEach(p=>glow(.06,.45,5,p,1,-1.2).rotation.z=-.5);
-add(new T.SphereGeometry(.28,24,16),new T.MeshBasicMaterial({color:0xffe9b0}),1.5,1.5,-1.5);[.4,.55,.75].forEach(r=>add(new T.CircleGeometry(r,32),new T.MeshBasicMaterial({color:0xffcf7a,transparent:true,opacity:.08,depthWrite:false}),1.5,1.5,-1.52));
-const n=innerWidth<600?60:140,dust=new T.InstancedMesh(new T.SphereGeometry(.018,6,4),new T.MeshBasicMaterial({color:0xe9d39b}),n),d=new T.Object3D(),P=[...Array(n)].map(()=>[Math.random()*8-4,Math.random()*3.5-1.2,Math.random()*4-2]);S.add(dust);
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;hero.append(R.domElement);
-let w=0;const draw=t=>{if(!still)requestAnimationFrame(draw);if(!hero.isConnected||document.hidden)return;if(w!=hero.clientWidth){w=hero.clientWidth;R.setSize(w,250);C.aspect=w/250;C.updateProjectionMatrix()}
-P.forEach((p,i)=>{d.position.set((p[0]+4+t*.0002)%8-4,p[1]+Math.sin(t*.001+i)*.12,p[2]);d.updateMatrix();dust.setMatrixAt(i,d.matrix)});dust.instanceMatrix.needsUpdate=true;
-W.rotation.y=Math.sin(t*.00025)*.22;C.position.set(0,.8+Math.min(scrollY,300)*.003,C.aspect<1.6?7:5.6);C.lookAt(0,0,0);R.render(S,C)};requestAnimationFrame(still?()=>draw(0):draw)}
-function load3d(){if(built)return;built=true;const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>{try{scene()}catch{}};document.head.append(s)}
-const baseHome=views.Home;views.Home=()=>{baseHome();app.querySelector('h1').after(hero);load3d()};
 
 const BK='noor-avatars';
 const details=async id=>(await db.from('noor_profile_details').select().eq('user_id',id).maybeSingle()).data||{};
@@ -140,13 +114,14 @@ $('sh').onchange=async e=>{const v=e.target.checked;ok(await db.from('noor_profi
 $('pw').onsubmit=async e=>{e.preventDefault();ok(await db.auth.updateUser({password:e.target.p.value}));e.target.reset();say('Password changed')};
 $('out').onclick=async()=>{await db.auth.signOut();recs={};view='Home';last=null;document.body.classList.add('enter');auth()}};
 views.Report=()=>{const M=[...Array(12)].map((_,i)=>{const m=String(i+1).padStart(2,'0');return {name:new Date(2027,i).toLocaleString('en',{month:'long'}),...count(`2027-${m}-01`,`2027-${m}-31`)}}),best=M.reduce((a,b)=>b.ada>a.ada?b:a);
-app.innerHTML=`<h2>2027 Yearly Report</h2><div class="paper">${totals(count())}<p>Most Ada: <b>${best.ada?best.name:'No records yet'}</b></p>${M.map(m=>`<div class="row"><span>${m.name}</span><small>Ada ${m.ada} · Qada ${m.qada} · Missed ${m.missed}</small></div>`).join('')}</div><button class="p" onclick="print()">Print / Save as PDF</button>`};
+app.innerHTML=`<h2>2027 Yearly Report</h2><div class="paper">${totals(count())}<p>Most Ada: <b>${best.ada?best.name:'No records yet'}</b></p>${M.map(m=>`<div class="row"><span>${m.name}</span><small>Ada ${m.ada} · Qada ${m.qada} · Missed ${m.missed} · ${points(m)} pts</small></div>`).join('')}</div><button class="p" onclick="print()">Print / Save as PDF</button>`};
 
 const dlg=document.createElement('dialog');document.body.append(dlg);
 const baseFriends=views.Friends;views.Friends=async()=>{await baseFriends();const f=ok(await db.from('noor_friendships').select('*,r:noor_profiles!noor_friendships_requester_fkey(id,username,display_name),a:noor_profiles!noor_friendships_addressee_fkey(id,username,display_name)').eq('status','accepted'));if(view!='Friends'||!f.length)return;
 const L=f.map(x=>x.requester==me?x.a:x.r),box=document.createElement('div');box.className='c';box.innerHTML='<b>Friend profiles</b>'+L.map((u,i)=>`<div class="row"><span>${esc(u.display_name)}</span><button data-i="${i}">View</button></div>`).join('');app.append(box);
 box.onclick=async e=>{const u=L[e.target.dataset.i];if(!u)return;const x=await details(u.id),url=await photo(x.avatar_path),s=(await db.rpc('noor_leaderboard',{d1:'2027-01-01',d2:'2027-12-31'})).data?.find(r=>r.username==u.username);
 dlg.innerHTML=`<img class="av" alt="" src="${url||blank}"><h2>${esc(u.display_name)}</h2><small>@${esc(u.username)}</small><p>${esc(x.bio)}</p><p>${s?'2027 Ada prayers: <b>'+s.ada+'</b>':'Statistics not shared'}</p><form method="dialog"><button class="p">Close</button></form>`;dlg.showModal()}};
+let seen=today();setInterval(()=>{if(today()!=seen){seen=today();if(me&&['Home','Tracker','Calendar'].includes(view))show()}},60000);
 (async()=>{if(!window.supabase)return app.textContent='No internet connection. Reload the page.';
 db=supabase.createClient('https://zksixmpnppntpxfjiedm.supabase.co','sb_publishable_AwUlw4H0wEfeFxp-WB3YTg_cweqZZUg');
 const {data}=await db.auth.getSession();data.session?start(data.session):store('noorIntro')?auth():intro()})();
